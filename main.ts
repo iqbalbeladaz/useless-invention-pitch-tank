@@ -32,5 +32,11 @@ if (TEXT.trim() !== TEXT || /\n/.test(TEXT)) {
   throw new Error("entry must be one clean line with no surrounding whitespace");
 }
 
+// The pitch must name its invented object: a pitch that loses the name
+// loses the joke, so refuse to ship a line that drifted away from it.
+if (!TEXT.includes("Umbrella 2.0")) {
+  throw new Error("entry must name the invented object (Umbrella 2.0)");
+}
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, TEXT, "utf8");
